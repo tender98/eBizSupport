@@ -5,8 +5,8 @@
 //! 3. guest -> host: proof
 //!
 //! Each side learns only whether the other one used the same code. Recorded traffic does not
-//! allow testing codes afterwards. A wrong guess ends the exchange, and the host then drops the
-//! code.
+//! allow testing codes afterwards. A wrong guess ends the exchange, and the host drops the code
+//! after a few of them.
 //!
 //! After a lost connection, the secret of a [`Ticket`] takes the place of the code.
 

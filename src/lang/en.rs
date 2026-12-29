@@ -303,7 +303,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("support-guest-connecting", "Connecting"),
         ("support-guest-wait", "Please wait a moment."),
         ("support-guest-not-found", "This code was not found. Check it and try again."),
-        ("support-guest-mismatch", "The code is wrong. Ask the agent for a new one."),
+        ("support-guest-mismatch", "The code is wrong. Check it and try again."),
         ("support-guest-network", "The server cannot be reached. Check the internet connection."),
         ("support-guest-controlled", "The agent is in control"),
         ("support-guest-reconnecting", "Reconnecting"),

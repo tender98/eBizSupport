@@ -841,7 +841,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("support-guest-connecting", "연결하고 있습니다"),
         ("support-guest-wait", "잠시만 기다려 주세요."),
         ("support-guest-not-found", "번호를 찾을 수 없습니다. 번호를 확인하고 다시 입력하세요."),
-        ("support-guest-mismatch", "번호가 맞지 않습니다. 상담원에게 새 번호를 받아 다시 입력하세요."),
+        ("support-guest-mismatch", "번호가 맞지 않습니다. 번호를 확인하고 다시 입력하세요."),
         ("support-guest-network", "서버에 연결할 수 없습니다. 인터넷 연결을 확인하세요."),
         ("support-guest-controlled", "상담원이 제어 중"),
         ("support-guest-reconnecting", "다시 연결하는 중"),
