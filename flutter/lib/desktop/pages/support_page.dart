@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
+import 'package:flutter_hbb/desktop/widgets/app_title.dart';
 import 'package:flutter_hbb/desktop/widgets/support_about.dart';
 import 'package:flutter_hbb/desktop/widgets/support_code_field.dart';
 import 'package:flutter_hbb/desktop/widgets/support_controlled.dart';
@@ -149,7 +150,7 @@ class _SupportPageState extends State<SupportPage> with WindowListener {
                 decoration:
                     BoxDecoration(border: Border.all(color: kSupportLine)),
                 child: Column(children: [
-                  const _TitleBar(),
+                  _TitleBar(version: _version),
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(27, 20, 27, 14),
@@ -298,7 +299,8 @@ class _SupportPageState extends State<SupportPage> with WindowListener {
 }
 
 class _TitleBar extends StatelessWidget {
-  const _TitleBar({Key? key}) : super(key: key);
+  final String version;
+  const _TitleBar({Key? key, required this.version}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -312,8 +314,13 @@ class _TitleBar extends StatelessWidget {
               const SizedBox(width: 10),
               loadIcon(16),
               const SizedBox(width: 7),
-              Text(bind.mainGetAppNameSync(),
-                  style: const TextStyle(fontSize: 12)),
+              Flexible(
+                child: AppTitle(
+                  name: bind.mainGetAppNameSync(),
+                  version: version,
+                  fontSize: 12,
+                ),
+              ),
             ]),
           ),
         ),

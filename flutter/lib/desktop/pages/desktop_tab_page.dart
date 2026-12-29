@@ -3,6 +3,7 @@ import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_home_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_setting_page.dart';
+import 'package:flutter_hbb/desktop/widgets/app_title.dart';
 import 'package:flutter_hbb/desktop/widgets/tabbar_widget.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:flutter_hbb/models/state_model.dart';
@@ -11,6 +12,8 @@ import 'package:window_manager/window_manager.dart';
 // import 'package:flutter/services.dart';
 
 import '../../common/shared_state.dart';
+
+const _kTitleFontSize = 13.0;
 
 class DesktopTabPage extends StatefulWidget {
   const DesktopTabPage({Key? key}) : super(key: key);
@@ -39,6 +42,7 @@ class DesktopTabPage extends StatefulWidget {
 
 class _DesktopTabPageState extends State<DesktopTabPage> {
   final tabController = DesktopTabController(tabType: DesktopTabType.main);
+  var _version = '';
 
   _DesktopTabPageState() {
     RemoteCountState.init();
@@ -68,6 +72,9 @@ class _DesktopTabPageState extends State<DesktopTabPage> {
   @override
   void initState() {
     super.initState();
+    bind.mainGetVersion().then((version) {
+      if (mounted) setState(() => _version = version);
+    });
     // HardwareKeyboard.instance.addHandler(_handleKeyEvent);
   }
 
@@ -105,6 +112,11 @@ class _DesktopTabPageState extends State<DesktopTabPage> {
             backgroundColor: Theme.of(context).colorScheme.background,
             body: DesktopTab(
               controller: tabController,
+              title: AppTitle(
+                name: bind.mainGetAppNameSync(),
+                version: _version,
+                fontSize: _kTitleFontSize,
+              ),
               tail: tail,
             )));
     return isMacOS || kUseCompatibleUiMode

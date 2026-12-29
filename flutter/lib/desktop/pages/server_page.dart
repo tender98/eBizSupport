@@ -198,7 +198,6 @@ class ConnectionManagerState extends State<ConnectionManager>
             onPointerDown: pointerHandler,
             onPointerMove: pointerHandler,
             child: DesktopTab(
-              showTitle: false,
               showMaximize: false,
               showMinimize: true,
               showClose: true,

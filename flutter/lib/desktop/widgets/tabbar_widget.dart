@@ -237,7 +237,9 @@ int _lastClickTime = 0;
 
 class DesktopTab extends StatefulWidget {
   final bool showLogo;
-  final bool showTitle;
+
+  /// Shown next to the logo. Takes at most half of the space of the tabs.
+  final Widget? title;
   final bool showMinimize;
   final bool showMaximize;
   final bool showClose;
@@ -263,7 +265,7 @@ class DesktopTab extends StatefulWidget {
     Key? key,
     required this.controller,
     this.showLogo = true,
-    this.showTitle = false,
+    this.title,
     this.showMinimize = true,
     this.showMaximize = true,
     this.showClose = true,
@@ -297,7 +299,7 @@ class _DesktopTabState extends State<DesktopTab>
   int _macOSCheckRestoreCounter = 0;
 
   bool get showLogo => widget.showLogo;
-  bool get showTitle => widget.showTitle;
+  Widget? get title => widget.title;
   bool get showMinimize => widget.showMinimize;
   bool get showMaximize => widget.showMaximize;
   bool get showClose => widget.showClose;
@@ -637,7 +639,8 @@ class _DesktopTabState extends State<DesktopTab>
                     setMovable(isMainWindow, false);
                   }
                 },
-                child: Row(
+                child: LayoutBuilder(
+                    builder: (context, constraints) => Row(
                   children: [
                     Offstage(
                         offstage: !isMacOS,
@@ -651,12 +654,12 @@ class _DesktopTabState extends State<DesktopTab>
                           offstage: !showLogo,
                           child: loadIcon(20),
                         ),
-                        Offstage(
-                            offstage: !showTitle,
-                            child: const Text(
-                              "RustDesk",
-                              style: TextStyle(fontSize: 13),
-                            ).marginOnly(left: 2))
+                        if (title != null)
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                                maxWidth: constraints.maxWidth / 2),
+                            child: title,
+                          ).marginOnly(left: 7),
                       ]).marginOnly(
                         left: 5,
                         right: 10,
@@ -693,7 +696,7 @@ class _DesktopTabState extends State<DesktopTab>
                               selectedBorderColor: selectedBorderColor,
                             ))),
                   ],
-                ))),
+                )))),
         // hide simulated action buttons when we in compatible ui mode, because of reusing system title bar.
         WindowActionPanel(
           isMainWindow: isMainWindow,
